@@ -1,0 +1,390 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing product in the StylesIndia catalogue with inventory, garment measurements, and recommendation attributes.",
+      "type": "object",
+      "properties": {
+        "productCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Unique product identifier code"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Name of the clothing item"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500,
+          "description": "Detailed garment description"
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in INR"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Original MRP in INR before discount"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Women's Ethnic Wear",
+            "Suits and Dress Materials",
+            "Kurtis",
+            "Sarees",
+            "Dresses",
+            "Dupattas"
+          ],
+          "description": "Primary product category"
+        },
+        "fabric": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Textile material information"
+        },
+        "colour": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Primary shade or colour"
+        },
+        "colourFamily": {
+          "type": "string",
+          "enum": ["Pastel", "Jewel", "Neutral", "Earth", "Indigo"],
+          "description": "Normalized palette family used by the recommendation engine"
+        },
+        "occasion": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Suitable occasion"
+        },
+        "careInstructions": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 250,
+          "description": "Washing and maintenance instructions"
+        },
+        "fitType": {
+          "type": "string",
+          "enum": ["Loose", "Regular", "Fitted", "Draped"],
+          "description": "Garment silhouette fit type"
+        },
+        "images": {
+          "type": "array",
+          "description": "Up to 6 product photograph URLs"
+        },
+        "sizeStock": {
+          "type": "object",
+          "description": "Map of available sizes to stock quantities"
+        },
+        "garmentMeasurements": {
+          "type": "object",
+          "description": "Optional garment measurement chart keyed by size"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 styling and embroidery attribute tags"
+        },
+        "complementaryCategories": {
+          "type": "array",
+          "description": "Up to 6 cross-sell pairing categories"
+        },
+        "isNewArrival": {
+          "type": "boolean"
+        },
+        "isBestSeller": {
+          "type": "boolean"
+        },
+        "isTrending": {
+          "type": "boolean"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "popularityScore": {
+          "type": "number"
+        },
+        "viewsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productCode",
+        "name",
+        "description",
+        "price",
+        "originalPrice",
+        "category",
+        "fabric",
+        "colour",
+        "colourFamily",
+        "occasion",
+        "careInstructions",
+        "fitType",
+        "images",
+        "sizeStock",
+        "tags",
+        "complementaryCategories",
+        "isNewArrival",
+        "isBestSeller",
+        "isTrending",
+        "isPublished",
+        "popularityScore",
+        "viewsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile containing personal information, consent-based optional body measurements, shopping preferences, and wishlist.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "consentGiven": {
+          "type": "boolean"
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "heightDisplay": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "bustInches": {
+          "type": "number"
+        },
+        "waistInches": {
+          "type": "number"
+        },
+        "hipInches": {
+          "type": "number"
+        },
+        "preferredSize": {
+          "type": "string",
+          "enum": ["", "XS", "S", "M", "L", "XL", "XXL", "Free Size"]
+        },
+        "preferredFit": {
+          "type": "string",
+          "enum": ["", "Loose", "Regular", "Fitted"]
+        },
+        "favouriteColours": {
+          "type": "array"
+        },
+        "preferredCategories": {
+          "type": "array"
+        },
+        "preferredOccasions": {
+          "type": "array"
+        },
+        "budgetMin": {
+          "type": "number"
+        },
+        "budgetMax": {
+          "type": "number"
+        },
+        "wishlistIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "phone",
+        "consentGiven",
+        "heightCm",
+        "heightDisplay",
+        "weightKg",
+        "bustInches",
+        "waistInches",
+        "hipInches",
+        "preferredSize",
+        "preferredFit",
+        "favouriteColours",
+        "preferredCategories",
+        "preferredOccasions",
+        "budgetMin",
+        "budgetMax",
+        "wishlistIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with itemized garments, delivery information, payment method, and status lifecycle.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "UPI", "Credit / Debit Card", "Net Banking"]
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "city",
+        "postalCode",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator UID entry managed out-of-band.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalogue of published clothing items; full CRUD restricted to administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "PII-isolated customer profile, optional body measurements, shopping preferences, and wishlist."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated to order owner and administrators."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin registry used for RBAC verification."
+    }
+  }
+}

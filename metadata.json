@@ -1,0 +1,6 @@
+{
+  "name": "StylesIndia",
+  "description": "Personalized Indian ethnic and contemporary fashion e-commerce platform with optional measurement-based styling recommendations, full product catalogue, checkout, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
